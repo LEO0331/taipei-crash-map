@@ -9,7 +9,7 @@ import {
   normalizeCrashDetailHeader,
   normalizeCrashDetailPartyRecord,
 } from '../src/utils/crashDetails';
-import type { CrashDetailPartyRecord } from '../src/types/accident';
+import type { CrashDetailPartyRecord, CrashDetailPublicPartyRecord } from '../src/types/accident';
 
 type RawCrashDetailFileReport = {
   file: string;
@@ -19,8 +19,25 @@ type RawCrashDetailFileReport = {
   skippedRows: number;
 };
 
-const RAW_DIR = path.resolve('data/raw/crash-details');
-const OUTPUT_DIR = path.resolve('public/data');
+const RAW_DIR = 'data/raw/crash-details';
+const OUTPUT_DIR = 'public/data';
+
+function toPublicPartyRecord(record: CrashDetailPartyRecord): CrashDetailPublicPartyRecord {
+  return {
+    accidentKey: record.accidentKey,
+    coordinateStatus: record.coordinateStatus,
+    vehicleType: record.vehicleType,
+    ageGroup: record.ageGroup,
+    sex: record.sex,
+    injurySeverity: record.injurySeverity,
+    alcoholCondition: record.alcoholCondition,
+    protectionDevice: record.protectionDevice,
+    phoneUse: record.phoneUse,
+    hitAndRun: record.hitAndRun,
+    drivingQualification: record.drivingQualification,
+    driverLicenseType: record.driverLicenseType,
+  };
+}
 
 function recordsFromJson(payload: unknown): Record<string, string | number | null | undefined>[] {
   if (!payload || typeof payload !== 'object') return [];
@@ -98,8 +115,9 @@ async function main() {
   const conversions = await Promise.all(files.map(convertFile));
   const partyRecords = conversions.flatMap((conversion) => conversion.records);
   const accidentRecords = buildCrashDetailAccidents(partyRecords);
-  const detailSummary = buildCrashDetailSummary(accidentRecords, partyRecords);
-  const factorSummary = buildCrashFactorSummary(partyRecords);
+  const publicPartyRecords = partyRecords.map(toPublicPartyRecord);
+  const detailSummary = buildCrashDetailSummary(accidentRecords, publicPartyRecords);
+  const factorSummary = buildCrashFactorSummary(publicPartyRecords);
   const report = {
     generatedAt: new Date().toISOString(),
     inputDirectory: RAW_DIR,
@@ -115,7 +133,7 @@ async function main() {
   };
 
   await Promise.all([
-    writeFile(path.join(OUTPUT_DIR, 'crash-detail-party-records.json'), JSON.stringify(partyRecords), 'utf8'),
+    writeFile(path.join(OUTPUT_DIR, 'crash-detail-party-records.json'), JSON.stringify(publicPartyRecords), 'utf8'),
     writeFile(path.join(OUTPUT_DIR, 'crash-detail-accidents.json'), JSON.stringify(accidentRecords), 'utf8'),
     writeFile(path.join(OUTPUT_DIR, 'crash-detail-summary.json'), JSON.stringify(detailSummary, null, 2), 'utf8'),
     writeFile(path.join(OUTPUT_DIR, 'crash-factor-summary.json'), JSON.stringify(factorSummary, null, 2), 'utf8'),

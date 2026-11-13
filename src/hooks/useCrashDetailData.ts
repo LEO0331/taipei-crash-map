@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import type {
   CrashDetailAccidentRecord,
-  CrashDetailPartyRecord,
+  CrashDetailPublicPartyRecord,
   CrashDetailSummary,
   CrashFactorSummary,
 } from '../types/accident';
@@ -9,7 +9,7 @@ import { appUrl } from '../utils/urls';
 
 type CrashDetailDataState = {
   accidents: CrashDetailAccidentRecord[];
-  parties: CrashDetailPartyRecord[];
+  parties: CrashDetailPublicPartyRecord[];
   detailSummary: CrashDetailSummary | null;
   factorSummary: CrashFactorSummary | null;
   isLoading: boolean;
@@ -27,7 +27,7 @@ async function loadJson<T>(url: string): Promise<T> {
 
 export function useCrashDetailData(): CrashDetailDataState {
   const [accidents, setAccidents] = useState<CrashDetailAccidentRecord[]>([]);
-  const [parties, setParties] = useState<CrashDetailPartyRecord[]>([]);
+  const [parties, setParties] = useState<CrashDetailPublicPartyRecord[]>([]);
   const [detailSummary, setDetailSummary] = useState<CrashDetailSummary | null>(null);
   const [factorSummary, setFactorSummary] = useState<CrashFactorSummary | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -41,7 +41,7 @@ export function useCrashDetailData(): CrashDetailDataState {
     try {
       const [nextAccidents, nextParties, nextDetailSummary, nextFactorSummary] = await Promise.all([
         loadJson<CrashDetailAccidentRecord[]>(appUrl('data/crash-detail-accidents.json')),
-        loadJson<CrashDetailPartyRecord[]>(appUrl('data/crash-detail-party-records.json')),
+        loadJson<CrashDetailPublicPartyRecord[]>(appUrl('data/crash-detail-party-records.json')),
         loadJson<CrashDetailSummary>(appUrl('data/crash-detail-summary.json')),
         loadJson<CrashFactorSummary>(appUrl('data/crash-factor-summary.json')),
       ]);

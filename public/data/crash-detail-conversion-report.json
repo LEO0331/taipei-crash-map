@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-06-16T07:30:32.236Z",
-  "inputDirectory": "/Users/Leo/Documents/taipei-crash-map/data/raw/crash-details",
-  "outputDirectory": "/Users/Leo/Documents/taipei-crash-map/public/data",
+  "generatedAt": "2026-11-13T06:04:50.469Z",
+  "inputDirectory": "data/raw/crash-details",
+  "outputDirectory": "public/data",
   "inputFiles": [
     "83d6d29c-6801-41a2-95c6-47d551646db3-offset-0.json",
     "83d6d29c-6801-41a2-95c6-47d551646db3-offset-1000.json",

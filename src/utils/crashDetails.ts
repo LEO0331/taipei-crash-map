@@ -4,6 +4,7 @@ import type {
   CrashDetailAccidentRecord,
   CrashDetailFilters,
   CrashDetailPartyRecord,
+  CrashDetailPublicPartyRecord,
   CrashDetailSummary,
   CrashFactorSummary,
   CrashSeverity,
@@ -347,7 +348,7 @@ function countBy<T>(items: T[], getter: (item: T) => string | number | null | un
 
 export function buildCrashDetailSummary(
   accidents: CrashDetailAccidentRecord[],
-  parties: CrashDetailPartyRecord[],
+  parties: CrashDetailPublicPartyRecord[],
 ): CrashDetailSummary {
   const generatedAt = new Date().toISOString();
   const years = [...new Set(accidents.map((record) => record.year))].sort();
@@ -404,7 +405,7 @@ export function buildCrashDetailSummary(
   };
 }
 
-export function buildCrashFactorSummary(parties: CrashDetailPartyRecord[]): CrashFactorSummary {
+export function buildCrashFactorSummary(parties: CrashDetailPublicPartyRecord[]): CrashFactorSummary {
   return {
     generatedAt: new Date().toISOString(),
     partyRecordCount: parties.length,
@@ -427,11 +428,11 @@ function matchesText(value: string | undefined, selected: string): boolean {
 
 export function filterCrashDetailData(
   accidents: CrashDetailAccidentRecord[],
-  parties: CrashDetailPartyRecord[],
+  parties: CrashDetailPublicPartyRecord[],
   filters: CrashDetailFilters,
 ) {
   const search = filters.search.trim().toLocaleLowerCase('zh-Hant');
-  const partyByAccident = new Map<string, CrashDetailPartyRecord[]>();
+  const partyByAccident = new Map<string, CrashDetailPublicPartyRecord[]>();
   parties.forEach((party) => {
     partyByAccident.set(party.accidentKey, [...(partyByAccident.get(party.accidentKey) ?? []), party]);
   });

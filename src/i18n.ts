@@ -51,7 +51,7 @@ const zh = {
   geolocationRequesting: '正在取得目前位置...',
   geolocationUnavailable: '此瀏覽器不支援定位功能。',
   geolocationFailed: '無法取得目前位置，請確認定位權限後再試一次。',
-  nearbyDisclaimer: '此功能顯示附近歷史事故紀錄，並非即時危險預測。',
+  nearbyDisclaimer: '此功能顯示附近歷史事故紀錄，並非即時危險預測。定位後，OpenStreetMap 的圖磚請求會透露你查看的大致區域。',
   dashboard: '趨勢儀表板',
   totalAccidents: '事故總數',
   fatalAccidents: 'A1死亡事故',
@@ -238,7 +238,7 @@ const en: Translation = {
   geolocationUnavailable: 'Geolocation is not supported in this browser.',
   geolocationFailed: 'Unable to get current location. Check location permission and try again.',
   nearbyDisclaimer:
-    'This shows nearby historical accident records, not a real-time danger prediction.',
+    'This shows nearby historical accident records, not a real-time danger prediction. After you use your location, map tile requests reveal the approximate area you are viewing to OpenStreetMap.',
   dashboard: 'Trend Dashboard',
   totalAccidents: 'Total accidents',
   fatalAccidents: 'A1 fatal accidents',

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taipei-crash-map-v4';
+const CACHE_NAME = 'taipei-crash-map-v5';
 const BASE_PATH = new URL(self.registration.scope).pathname;
 const toAppPath = (path) => `${BASE_PATH}${path.replace(/^\/+/, '')}`;
 // Keep installation small; other datasets are cached on their first request.
@@ -11,9 +11,10 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS).catch(() => undefined)),
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then(() => self.skipWaiting()),
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -34,20 +35,20 @@ async function networkFirst(request, fallbackUrl) {
     }
     return response;
   } catch {
-    const cached = await caches.match(request);
+    const cached = await cache.match(request);
     if (cached) return cached;
-    if (fallbackUrl) return caches.match(fallbackUrl);
+    if (fallbackUrl) return cache.match(fallbackUrl);
     throw new Error(`No cached response for ${request.url}`);
   }
 }
 
 async function cacheFirst(request) {
-  const cached = await caches.match(request);
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request);
   if (cached) return cached;
 
   const response = await fetch(request);
   if (response.ok) {
-    const cache = await caches.open(CACHE_NAME);
     await cache.put(request, response.clone());
   }
   return response;
@@ -57,6 +58,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
+  if (!requestUrl.pathname.startsWith(BASE_PATH)) return;
 
   if (event.request.mode === 'navigate') {
     event.respondWith(networkFirst(event.request, BASE_PATH));

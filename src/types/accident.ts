@@ -147,6 +147,22 @@ export type CrashDetailPartyRecord = {
   sourceResource: string;
 };
 
+export type CrashDetailPublicPartyRecord = Pick<
+  CrashDetailPartyRecord,
+  | 'accidentKey'
+  | 'coordinateStatus'
+  | 'vehicleType'
+  | 'ageGroup'
+  | 'sex'
+  | 'injurySeverity'
+  | 'alcoholCondition'
+  | 'protectionDevice'
+  | 'phoneUse'
+  | 'hitAndRun'
+  | 'drivingQualification'
+  | 'driverLicenseType'
+>;
+
 export type CrashDetailAccidentRecord = {
   id: string;
   accidentKey: string;

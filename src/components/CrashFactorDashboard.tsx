@@ -13,7 +13,7 @@ import type {
   CountSummary,
   CrashDetailAccidentRecord,
   CrashDetailFilters,
-  CrashDetailPartyRecord,
+  CrashDetailPublicPartyRecord,
   CrashDetailSummary,
   CrashFactorSummary,
   CrashSeverity,
@@ -28,7 +28,7 @@ import {
 
 type Props = {
   accidents: CrashDetailAccidentRecord[];
-  parties: CrashDetailPartyRecord[];
+  parties: CrashDetailPublicPartyRecord[];
   detailSummary: CrashDetailSummary | null;
   factorSummary: CrashFactorSummary | null;
   isLoading: boolean;
