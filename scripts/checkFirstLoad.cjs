@@ -4,8 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.env.FIRST_LOAD_BASE_URL || 'http://127.0.0.1:5176/taipei-crash-map/';
 const output = process.env.FIRST_LOAD_OUTPUT || '.omx/first-load-browser';
-const chartCode = url => /\/(?:Dashboard|BarChart)-[^/]+\.js/.test(url);
-const secondaryData = url => /\/data\/(?:traffic-violation-report|traffic-accident-appraisal)/.test(url);
+const chartCode = url => /\/(?:Dashboard|BarChart|CartesianChart|RoadSafetyDashboard)-[^/]+\.js/.test(url);
+const secondaryData = url => /\/data\/(?:traffic-violation-report|traffic-accident-appraisal|road-safety)/.test(url);
 fs.mkdirSync(output, { recursive: true });
 
 (async () => {

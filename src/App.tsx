@@ -38,6 +38,9 @@ const BusServiceDecisionDashboard = lazy(() =>
 );
 
 const CivicExplorer = lazy(() => import('./components/CivicExplorer'));
+const RoadSafetyDashboard = lazy(() =>
+  import('./components/RoadSafetyDashboard').then((module) => ({ default: module.RoadSafetyDashboard })),
+);
 
 class ExplorerBoundary extends Component<{ children: ReactNode; language: Language; onBack: () => void }, { failed: boolean }> {
   state = { failed: false };
@@ -346,7 +349,15 @@ export default function App() {
             <p>{t.trafficViolationReportDataNote}</p>
             <p>{t.trafficViolationReportInterpretationNote}</p>
             <p>{t.appraisalReconsiderationDisclaimer}</p>
+            <p>{t.roadSafetyDataNote}</p>
           </section>
+        ) : null}
+        {activeTab === 'roadSafety' ? (
+          <div className="full-width-panel">
+            <Suspense fallback={<DashboardFallback title={t.roadSafety} t={t} />}>
+              <RoadSafetyDashboard language={language} />
+            </Suspense>
+          </div>
         ) : null}
       </main>
       </div>

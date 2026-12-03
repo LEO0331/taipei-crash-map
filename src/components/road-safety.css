@@ -1,0 +1,21 @@
+.road-safety-dashboard { min-width: 0; }
+.road-safety-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.road-safety-tabs button { white-space: normal; }
+.road-safety-source { margin: 1rem 0; overflow-wrap: anywhere; }
+.road-safety-source dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 0; }
+.road-safety-source dt { font-size: .875rem; color: #475569; }
+.road-safety-source dd { margin: .3rem 0 0; font-size: .875rem; }
+.road-safety-filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 1rem 0; }
+.road-safety-filters .field { flex: 1 1 180px; min-width: 0; }
+.road-safety-filters .field input, .road-safety-filters .field select { width: 100%; min-width: 0; }
+.road-safety-map { height: 420px; width: 100%; border-radius: 16px; margin: 1.25rem 0; z-index: 0; }
+.road-safety-dashboard .chart-block { min-width: 0; margin-top: 1rem; }
+.road-safety-dashboard .summary-card strong { overflow-wrap: anywhere; font-size: clamp(1.3rem, 3vw, 2rem); }
+.road-safety-caption { color: #475569; font-size: .875rem; line-height: 1.6; }
+.road-safety-dashboard th { white-space: normal; min-width: 90px; }
+.road-safety-dashboard td { max-width: 340px; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .road-safety-source dl { grid-template-columns: 1fr; }
+  .road-safety-map { height: 340px; }
+  .road-safety-tabs button { flex: 1 1 45%; }
+}

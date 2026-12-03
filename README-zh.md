@@ -51,6 +51,14 @@
 
 請見[繁中 MVP](docs/bus-service-decision-mvp.zh-TW.md)、[來源稽核](docs/bus-service-source-audit.md)、[方法論](docs/bus-service-methodology.md)及[交付證據](docs/bus-service-delivery.md)，查閱實際數量、資格、情境、截圖及未驗證事項。
 
+## 交通安全與設施
+
+新增的雙語「交通安全與設施」頁分別呈現官方道路交通事故月統計、A3年度件數、固定測速設備及行人專用時相。統計圖表與資料表共用期間篩選，設施地圖與資料表共用行政區及搜尋篩選。各資料集列出來源連結、取得日期與實際收錄期間；原A1/A2事故地圖仍維持2019–2025年的獨立範圍。
+
+執行 `npm run data:fetch:road-safety` 取得官方原始檔及來源紀錄，再以 `npm run data:build:road-safety` 驗證並產生 `public/data/road-safety.json`。新頁首次進入才載入靜態資料，後續瀏覽重用快取；訪客不會直接呼叫政府API。來源驗證失敗時保留上一版發布資料。
+
+A3含息事案件且無點位座標；月肇事率保留官方每萬輛定義，缺值不轉成零。設施資料僅代表來源版本現況，不能推論歷史設置狀態、事故因果或改善成效。地點與操作時段文字保留官方原文。
+
 ## 本機開發
 
 需求：受支援的 Node.js LTS 與 npm。

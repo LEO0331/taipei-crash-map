@@ -51,6 +51,14 @@ The browser loads the bus index only on tab entry, then selected-route detail on
 
 Read the [Traditional Chinese MVP](docs/bus-service-decision-mvp.zh-TW.md), [source audit](docs/bus-service-source-audit.md), [methodology](docs/bus-service-methodology.md) and [delivery evidence](docs/bus-service-delivery.md) for source counts, eligibility, actual scenario examples, screenshots and verification limits.
 
+## Road Safety & Facilities
+
+The bilingual **Road Safety & Facilities** tab presents four independent official datasets: monthly traffic accidents, annual A3 property-damage accident counts, fixed speed cameras, and pedestrian-exclusive signal phases. Charts and tables use the same selected period; facility maps and tables use the same district/search selection. Source links, acquisition dates and actual coverage are shown per dataset. The original A1/A2 map retains its own 2019–2025 coverage.
+
+Use `npm run data:fetch:road-safety` to acquire official source bytes and provenance, then `npm run data:build:road-safety` to validate and regenerate `public/data/road-safety.json` from retained inputs. No visitor-triggered government API calls are made; this compact file loads on first entry to the new tab and is cached for subsequent visits. Source validation failures preserve the last published edition.
+
+A3 includes settled cases and has no point geometry. Monthly rates retain the official per-10,000-vehicles definition and missing values remain unavailable. Facility inventories describe their source edition, not historical installation status, crash causes or intervention effectiveness. Raw location and operational text is retained as published.
+
 ## Local development
 
 Requirements: a supported Node.js LTS release and npm.

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "cameras",
+      "title": "臺北市固定測速照相地點表",
+      "catalogueUrl": "https://data.taipei/dataset/detail?id=745b8808-061f-4f5b-9a62-da1590c049a9",
+      "downloadUrl": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=5012e8ba-5ace-4821-8482-ee07c147fd0a",
+      "retrievedAt": "2026-12-03T00:31:04.224Z",
+      "sourceUpdatedAt": "2026-11-25 17:41:59",
+      "sha256": "02881b490b51127cbc049ce0dbeb0216e6c51c091bce12592228d9865f267dc7",
+      "file": "cameras-02881b490b51127cbc049ce0dbeb0216e6c51c091bce12592228d9865f267dc7.csv",
+      "catalogueFile": "cameras-87be036e36031713156ea059910dd3390f16538fcda798c7fca00ffdbb30bd5f.html",
+      "catalogueSha256": "87be036e36031713156ea059910dd3390f16538fcda798c7fca00ffdbb30bd5f"
+    },
+    {
+      "id": "pedestrianSignals",
+      "title": "臺北市行人專用時相路口及時段",
+      "catalogueUrl": "https://data.taipei/dataset/detail?id=733872cf-f931-4d27-aba7-f01d7c271bdc",
+      "downloadUrl": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=637df73c-6c11-49ae-825f-fd27f2d222c1",
+      "retrievedAt": "2026-12-03T00:31:03.749Z",
+      "sourceUpdatedAt": "2026-10-07 11:09:32",
+      "sha256": "7948f550cf1e99228acb59977eff1eaedbdaba910b4530b670e5278e49dae41f",
+      "file": "pedestrianSignals-7948f550cf1e99228acb59977eff1eaedbdaba910b4530b670e5278e49dae41f.csv",
+      "catalogueFile": "pedestrianSignals-c47fb5e89427b7b242d72cc08f7b569c06cf6320ac1c3d2f847c331e49e49e3e.html",
+      "catalogueSha256": "c47fb5e89427b7b242d72cc08f7b569c06cf6320ac1c3d2f847c331e49e49e3e"
+    },
+    {
+      "id": "monthlyAccidents",
+      "title": "臺北市道路交通事故按月別",
+      "catalogueUrl": "https://data.taipei/dataset/detail?id=39fe308f-c427-4418-bd88-83abd68b177f",
+      "downloadUrl": "https://tsis.dbas.gov.taipei/statis/webMain.aspx?compmode=0&cycle=1&deflst=2&funid=a04003501&kind=21&nzo=1&outkind=3&outmode=12&sys=220&type=0&ymf=8701",
+      "retrievedAt": "2026-12-03T00:31:02.944Z",
+      "sourceUpdatedAt": "2026-11-16 16:58:28",
+      "sha256": "903ed007c2dcc403dcd16e41f545111825cb817545ed5e7a9f57a4eb60fc161b",
+      "file": "monthlyAccidents-903ed007c2dcc403dcd16e41f545111825cb817545ed5e7a9f57a4eb60fc161b.csv",
+      "catalogueFile": "monthlyAccidents-0660886b3116f685c92c64e9696d22978a0f5b855e6433042750ec82950d3e16.html",
+      "catalogueSha256": "0660886b3116f685c92c64e9696d22978a0f5b855e6433042750ec82950d3e16"
+    },
+    {
+      "id": "a3Accidents",
+      "title": "臺北市A3交通事故資料",
+      "catalogueUrl": "https://data.taipei/dataset/detail?id=5f9da3f2-c298-4cb5-9f6c-3639d81b0e13",
+      "downloadUrl": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=afdc2f19-90c7-4ea7-9489-500de8f7410d",
+      "retrievedAt": "2026-12-03T00:31:01.846Z",
+      "sourceUpdatedAt": "2026-04-21 11:33:31",
+      "sha256": "bbcdcfde0525010aead2d0ba2f10d4023e64f6e858d0522a1657b6b9adc4604d",
+      "file": "a3Accidents-bbcdcfde0525010aead2d0ba2f10d4023e64f6e858d0522a1657b6b9adc4604d.csv",
+      "catalogueFile": "a3Accidents-45c370ee9ef9857578bc7663e9b2afc6f3dbe56ab1c2c0a3bd609397b8ba7513.html",
+      "catalogueSha256": "45c370ee9ef9857578bc7663e9b2afc6f3dbe56ab1c2c0a3bd609397b8ba7513"
+    }
+  ]
+}

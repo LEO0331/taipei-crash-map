@@ -20,6 +20,8 @@
     "data:fetch:bus-service": "tsx scripts/fetchBusServiceSources.ts",
     "data:audit:bus-service": "tsx scripts/auditBusServiceSources.ts",
     "data:build:bus-service": "tsx scripts/buildBusServiceSnapshot.ts",
+    "data:fetch:road-safety": "tsx scripts/fetchRoadSafetySources.ts",
+    "data:build:road-safety": "tsx scripts/buildRoadSafetyData.ts",
     "test": "vitest run"
   },
   "repository": {

@@ -730,6 +730,7 @@ td {
   .workspace-appraisalReconsiderations,
   .workspace-neihuCongestion,
   .workspace-busService,
+  .workspace-roadSafety,
   .workspace-dataNotes {
     grid-template-columns: 1fr;
   }

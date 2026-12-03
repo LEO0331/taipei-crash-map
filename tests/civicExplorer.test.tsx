@@ -31,8 +31,8 @@ async function search(value: string) {
   });
 }
 
-it('maps exactly five presentation groups to all eight existing tab identities in both languages', () => {
-  const expected = [['crashMap', 'hotspotAnalysis'], ['crashFactors'], ['reportedViolations', 'appraisalReconsiderations'], ['neihuCongestion', 'busService'], ['dataNotes']];
+it('maps exactly five presentation groups to all nine existing tab identities in both languages', () => {
+  const expected = [['crashMap', 'hotspotAnalysis'], ['crashFactors'], ['reportedViolations', 'appraisalReconsiderations', 'roadSafety'], ['neihuCongestion', 'busService'], ['dataNotes']];
   for (const language of ['en', 'zh'] as const) {
     const groups = explorerGroups(language, translations[language]);
     expect(groups.map(group => group.items.map(item => item.id))).toEqual(expected);
@@ -54,12 +54,12 @@ it('filters literal text and selected groups without changing the catalogue', ()
 it('searches, resets, selects existing destinations and returns through native buttons', async () => {
   await render();
   expect(host.querySelectorAll('.explore-hub')).toHaveLength(5);
-  expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(8);
+  expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(9);
   expect(host.querySelector('[aria-current="page"]')?.textContent).toContain(translations.en.crashMap);
   await search('bus');
   expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(1);
   await click(translations.en.busService); expect(onNavigate).toHaveBeenLastCalledWith('busService');
-  await click('Reset navigation'); expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(8);
+  await click('Reset navigation'); expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(9);
   expect(document.activeElement).toBe(host.querySelector('input'));
   await click('Back to current view'); expect(onBack).toHaveBeenCalledOnce();
   await click('Return to crash map'); expect(onNavigate).toHaveBeenLastCalledWith('crashMap');
@@ -72,7 +72,7 @@ it('focuses selected details and restores the selected hub on Escape', async () 
   expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(2);
   await act(async () => document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
   expect(document.activeElement).toBe(host.querySelector('[data-explore-group="research"]'));
-  expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(8);
+  expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(9);
   expect([...host.querySelectorAll('button')].every(node => node.type === 'button')).toBe(true);
 });
 
@@ -81,9 +81,9 @@ it('opens a compact Chinese list on mobile and retains a native hubs switch', as
   await render('zh');
   expect(host.querySelector('.explore-hubs')).toBeNull();
   expect(button('清單').getAttribute('aria-pressed')).toBe('true');
-  expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(8);
-  expect(host.textContent).toContain('找到 8 個項目');
+  expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(9);
+  expect(host.textContent).toContain('找到 9 個項目');
   await click('主題圖'); expect(host.querySelectorAll('.explore-hub')).toHaveLength(5);
   await search('不存在的目的地'); expect(host.textContent).toContain('找不到相符的目的地');
-  await click('清除搜尋與主題'); expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(8);
+  await click('清除搜尋與主題'); expect(host.querySelectorAll('.explore-result-group li button')).toHaveLength(9);
 });

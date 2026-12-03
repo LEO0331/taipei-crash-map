@@ -1,5 +1,11 @@
 # Session Handoff
 
+## Current handoff — 2026-12-03 Road Safety & Facilities
+
+The requested four-source expansion under feat-004 is complete locally. New bilingual lazy tab and Civic Explorer destination contain 143 camera records, 398 pedestrian-signal records (390 mapped/8 table-only), 224 monthly observations (2008-01–2026-08) and 11 A3 annual totals (2015–2025). Actual official bytes/catalogue HTML/hashes retained under data/raw/road-safety; public/data/road-safety.json is generated, never hand-edited. Refresh via npm run data:fetch:road-safety -- --refresh, rebuild via npm run data:build:road-safety.
+
+Final evidence: 147 tests/15 files, root/Pages builds, deterministic retained rebuild, worker syntax and whitespace checks passed. Actual desktop1440/mobile375 Pages preview verified zh/en, monthly/A3 ranges, camera and pedestrian filters, mapped/unmapped and empty states, no document overflow; screenshots inspected through browser tool. Native month controls were replaced with verified dropdowns and automatic map fitting uses animate:false to prevent unmount transition errors. Independent read-only review had no remaining findings. No dependencies, old accident JSON, service-worker policy, commit/push or remote deployment changed. Broader pre-existing feat-004 remains in progress. Next: review local changes; follow existing Pages publication workflow when requested. Older handoffs below are historical.
+
 ## 2026-11-03 — Current software notice follow-up
 
 New branch codex/distribute-runtime-notices is based on latest mainc664b911 with the separately fixed CI timeout/cache corrections already present. This notice-only release hygiene change emits64 full sections from50 non-development dependency entries,13 embedded vendor texts and retained copied/upstream notices, including Hippocratic2.1. Prebuild/production dist and bilingual footer discovery are verified.127tests,root/Pages builds,audit0,exact byte/hash inclusion,source/data/lock integrity and Chromium1440/390 footer navigation pass. No licensing certification. Commit/push only as requested; no new PR,merge or deployment. Review this branch before separately authorizing publication. Older status snapshots above remain historical.

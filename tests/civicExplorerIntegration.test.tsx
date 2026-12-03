@@ -4,7 +4,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
-const probes = vi.hoisted(() => ({ bus: vi.fn(), neihu: vi.fn(), crashDetails: vi.fn(), loadAccidents: vi.fn() }));
+const probes = vi.hoisted(() => ({ bus: vi.fn(), neihu: vi.fn(), roadSafety: vi.fn(), crashDetails: vi.fn(), loadAccidents: vi.fn() }));
 vi.mock('../src/hooks/useAccidentData', () => ({ useAccidentData: () => ({ accidents: null, hotspots: [], summary: { districts: ['中山區'], totalRecords: 100 }, isLoading: false, isAccidentsLoading: false, loadAccidents: probes.loadAccidents }) }));
 vi.mock('../src/hooks/useCrashDetailData', () => ({ useCrashDetailData: () => ({ loadCrashDetails: probes.crashDetails }) }));
 vi.mock('../src/hooks/useTrafficViolationReportData', () => ({ useTrafficViolationReportData: () => ({}) }));
@@ -12,6 +12,7 @@ vi.mock('../src/hooks/useAppraisalReconsiderationData', () => ({ useAppraisalRec
 vi.mock('../src/components/Dashboard', () => ({ Dashboard: () => <div>Existing dashboard</div> }));
 vi.mock('../src/components/NeihuCongestionDashboard', () => { probes.neihu(); return { NeihuCongestionDashboard: () => <div>Neihu view</div> }; });
 vi.mock('../src/components/BusServiceDecisionDashboard', () => { probes.bus(); return { BusServiceDecisionDashboard: () => <div>Bus view</div> }; });
+vi.mock('../src/components/RoadSafetyDashboard', () => { probes.roadSafety(); return { RoadSafetyDashboard: ({ language }: { language: string }) => <div>Road safety view {language}</div> }; });
 vi.mock('../src/components/AccidentMap', () => ({ AccidentMap: ({ mode, onModeChange }: { mode: string; onModeChange: (mode: string) => void }) => {
   const [local, setLocal] = React.useState(0);
   return <section data-map-mode={mode} data-map-local={local}><button type="button" onClick={() => onModeChange('clusters')}>Cluster mode probe</button><button type="button" onClick={() => setLocal(value => value + 1)}>Pan probe</button></section>;
@@ -44,6 +45,7 @@ it('keeps the mounted map, filters, mode, language and URL through Explorer and 
   expect(map?.closest('[hidden]')).toBeTruthy();
   expect(host.querySelector('.data-explorer')).toBeTruthy();
   expect(probes.bus).not.toHaveBeenCalled(); expect(probes.neihu).not.toHaveBeenCalled(); expect(probes.crashDetails).not.toHaveBeenCalled();
+  expect(probes.roadSafety).not.toHaveBeenCalled();
   await click('Back to current view');
   expect(host.querySelector('[data-map-mode]')).toBe(map);
   expect(map?.getAttribute('data-map-mode')).toBe('clusters'); expect(map?.getAttribute('data-map-local')).toBe('1');
@@ -59,11 +61,22 @@ it('keeps the mounted map, filters, mode, language and URL through Explorer and 
   expect(document.activeElement).toBe(host.querySelector('.workspace'));
 });
 
-it('leaves all eight direct destinations available while Explorer is open', async () => {
+it('leaves all nine direct destinations available while Explorer is open', async () => {
   await act(async () => root.render(<App />)); await settle();
   await click('Civic Explorer');
   const direct = host.querySelector('.app-tabs')!;
-  expect(direct.querySelectorAll('button[aria-pressed]')).toHaveLength(8);
+  expect(direct.querySelectorAll('button[aria-pressed]')).toHaveLength(9);
   await click('Data Notes', direct);
   expect(host.querySelector('.data-explorer')).toBeNull(); expect(host.querySelector('.workspace-dataNotes')).toBeTruthy();
+});
+
+it('opens the road safety destination through Explorer and preserves bilingual navigation', async () => {
+  await act(async () => root.render(<App />)); await settle();
+  await click('Civic Explorer');
+  await click('Road Safety & Facilities', host.querySelector('.explore-results')!);
+  expect(host.querySelector('.workspace-roadSafety')?.textContent).toContain('Road safety view en');
+  expect(host.querySelector('.data-explorer')).toBeNull();
+  await click('中文');
+  expect(host.querySelector('.workspace-roadSafety')?.textContent).toContain('Road safety view zh');
+  expect(button('交通安全與設施')).toBeTruthy();
 });
