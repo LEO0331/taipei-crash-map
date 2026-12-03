@@ -33,6 +33,19 @@ const button = (text: string, scope: ParentNode = host) => [...scope.querySelect
 async function settle() { for (let n = 0; n < 8; n++) await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)); }); }
 async function click(text: string, scope?: ParentNode) { expect(button(text, scope)).toBeTruthy(); await act(async () => button(text, scope).click()); await settle(); }
 
+// Lazy imports can take longer than a fixed number of event-loop turns on CI.
+async function waitForReady(ready: () => boolean, description: string) {
+  await vi.waitFor(async () => {
+    await act(async () => { await new Promise(resolve => setTimeout(resolve, 10)); });
+    expect(ready(), `Expected ${description} after asynchronous loading`).toBe(true);
+  }, { timeout: 2000, interval: 20 });
+}
+
+async function openExplorer() {
+  await click('Civic Explorer');
+  await waitForReady(() => !!host.querySelector('.data-explorer'), 'Civic Explorer');
+}
+
 it('keeps the mounted map, filters, mode, language and URL through Explorer and returns to the map', async () => {
   const url = window.location.href;
   await act(async () => root.render(<App />)); await settle();
@@ -41,7 +54,7 @@ it('keeps the mounted map, filters, mode, language and URL through Explorer and 
   const map = host.querySelector('[data-map-mode]');
   const district = [...host.querySelectorAll('select')].find(node => [...node.options].some(option => option.value === '中山區'))!;
   await act(async () => { district.value = '中山區'; district.dispatchEvent(new Event('change', { bubbles: true })); });
-  await click('Civic Explorer');
+  await openExplorer();
   expect(map?.closest('[hidden]')).toBeTruthy();
   expect(host.querySelector('.data-explorer')).toBeTruthy();
   expect(probes.bus).not.toHaveBeenCalled(); expect(probes.neihu).not.toHaveBeenCalled(); expect(probes.crashDetails).not.toHaveBeenCalled();
@@ -50,9 +63,9 @@ it('keeps the mounted map, filters, mode, language and URL through Explorer and 
   expect(host.querySelector('[data-map-mode]')).toBe(map);
   expect(map?.getAttribute('data-map-mode')).toBe('clusters'); expect(map?.getAttribute('data-map-local')).toBe('1');
   expect(district.value).toBe('中山區'); expect(document.activeElement).toBe(button('Civic Explorer'));
-  await click('Civic Explorer'); await click('Data Notes', host.querySelector('.explore-results')!);
+  await openExplorer(); await click('Data Notes', host.querySelector('.explore-results')!);
   expect(host.querySelector('.workspace-dataNotes')).toBeTruthy();
-  await click('Civic Explorer'); await click('Return to crash map');
+  await openExplorer(); await click('Return to crash map');
   expect(host.querySelector('.workspace-crashMap')).toBeTruthy();
   expect(host.querySelector('[data-map-mode]')?.getAttribute('data-map-mode')).toBe('clusters');
   expect(district.isConnected).toBe(false);
@@ -63,7 +76,7 @@ it('keeps the mounted map, filters, mode, language and URL through Explorer and 
 
 it('leaves all nine direct destinations available while Explorer is open', async () => {
   await act(async () => root.render(<App />)); await settle();
-  await click('Civic Explorer');
+  await openExplorer();
   const direct = host.querySelector('.app-tabs')!;
   expect(direct.querySelectorAll('button[aria-pressed]')).toHaveLength(9);
   await click('Data Notes', direct);
@@ -72,8 +85,9 @@ it('leaves all nine direct destinations available while Explorer is open', async
 
 it('opens the road safety destination through Explorer and preserves bilingual navigation', async () => {
   await act(async () => root.render(<App />)); await settle();
-  await click('Civic Explorer');
+  await openExplorer();
   await click('Road Safety & Facilities', host.querySelector('.explore-results')!);
+  await waitForReady(() => host.querySelector('.workspace-roadSafety')?.textContent?.includes('Road safety view en') === true, 'Road Safety dashboard');
   expect(host.querySelector('.workspace-roadSafety')?.textContent).toContain('Road safety view en');
   expect(host.querySelector('.data-explorer')).toBeNull();
   await click('中文');
